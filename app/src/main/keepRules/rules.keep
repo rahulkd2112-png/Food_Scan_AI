@@ -1,0 +1,76 @@
+# --- General Android & App Rules ---
+-keepattributes SourceFile,LineNumberTable,Signature,Annotation,Exceptions,InnerClasses,EnclosingMethod
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+
+# Keep BuildConfig
+-keep class com.kdstudios.foodscanai.BuildConfig { *; }
+
+# --- Retrofit 2 ---
+-keep class retrofit2.** { *; }
+-keep interface retrofit2.** { *; }
+-dontwarn retrofit2.**
+
+# --- OkHttp 3 ---
+-keep class okhttp3.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+
+# --- Gson ---
+-keep class com.google.gson.** { *; }
+-keep class sun.misc.Unsafe { *; }
+
+# Keep all models used for JSON parsing
+-keep class com.kdstudios.foodscanai.network.** { *; }
+-keep class com.kdstudios.foodscanai.database.** { *; }
+
+# Prevent obfuscation of field names in data classes used with Gson
+-keepclassmembers class com.kdstudios.foodscanai.network.** {
+    <fields>;
+}
+-keepclassmembers class com.kdstudios.foodscanai.database.** {
+    <fields>;
+}
+
+# --- Room ---
+-keep class * extends androidx.room.RoomDatabase
+-keep class androidx.room.RoomDatabase
+-keep class androidx.room.Room
+-keep class androidx.sqlite.db.SupportSQLiteOpenHelper
+-keep class * implements androidx.room.RoomDatabaseDelegate
+
+# Keep Room's generated implementations
+-keep class * extends com.kdstudios.foodscanai.database.*_Impl { *; }
+
+-dontwarn androidx.room.paging.**
+
+# --- ML Kit Barcode Scanning ---
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.vision.** { *; }
+-keep class com.google.android.gms.internal.mlkit_vision_barcode.** { *; }
+
+# --- Google Play Services (Ads) ---
+-keep class com.google.android.gms.ads.** { *; }
+-keep interface com.google.android.gms.ads.** { *; }
+
+# --- WorkManager ---
+-keep class androidx.work.** { *; }
+-keep class com.kdstudios.foodscanai.worker.** { *; }
+
+# --- Coil ---
+-keep class coil.** { *; }
+
+# --- Kotlin Coroutines ---
+-keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
+-keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+-keepclassmembernames class kotlinx.coroutines.android.HandlerContext {
+    long offset;
+}
+
+# --- WebView JS Interface (if used) ---
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
